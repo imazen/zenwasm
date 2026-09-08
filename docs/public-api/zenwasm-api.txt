@@ -1,0 +1,67 @@
+# zenwasm-api public API — supported surface (default features)
+# (regenerated on every `cargo test` by zenutils-apidoc; ZEN_API_DOC=check verifies, =off skips).
+# Encodings: crate-name prefix stripped; auto traits collapse to a
+# count + exceptions; trait impls collapse to one roster line per
+# type (method signatures live at the trait definition); blanket
+# impls omitted; re-export duplicates annotated `[also: path]`.
+# DO NOT EDIT BY HAND — commit regenerated changes with the code.
+#
+# files: zenwasm-api.txt 34 lines (supported surface) | zenwasm-api.features.txt 0 added (features: none) | zenwasm-api.internal.txt 0 lines (0 hidden + 0 excluded-feature)
+# arch-unique surface: (none — portable on every target)
+
+## summary
+#
+#   pub modules                                 1
+#   pub types (struct/enum/trait/alias)         4
+#   inherent methods                           12
+#   struct fields                               2
+#   enum variants                               7
+#   re-exports                                  5
+#   trait roster entries (type × trait)         5
+#   auto-trait-complete types                   4
+#
+# per-module pub lines:
+#   (root)                           31
+
+## items (31 lines)
+
+pub mod zenwasm_api
+pub use DecodeOutput
+pub use EncodeOutput
+pub use ImageInfo
+pub use WasmBuffer
+pub use zenwasm_types
+pub enum Error
+pub Error::AbiMismatch
+pub Error::AbiMismatch::actual: u32
+pub Error::AbiMismatch::expected: u32
+pub Error::AllocFailed
+pub Error::CallFailed(i32)
+pub Error::InvalidHandle
+pub Error::LoadLibrary(libloading::error::Error)
+pub Error::MemoryAccess
+pub Error::ModuleLoad(i64)
+pub struct ModuleHandle<'r>
+pub fn ModuleHandle<'r>::alloc(&self, u32) -> core::result::Result<u32, Error>
+pub fn ModuleHandle<'r>::call_func(&self, &str, &[i64], u32) -> core::result::Result<alloc::vec::Vec<i64>, Error>
+pub fn ModuleHandle<'r>::dealloc(&self, u32, u32) -> core::result::Result<(), Error>
+pub fn ModuleHandle<'r>::memory_slice(&self, u32, u32) -> core::result::Result<&[u8], Error>
+pub fn ModuleHandle<'r>::read_struct<T: core::marker::Copy>(&self, u32) -> core::result::Result<T, Error>
+pub fn ModuleHandle<'r>::write(&self, u32, &[u8]) -> core::result::Result<(), Error>
+pub fn ModuleHandle<'r>::write_bytes(&self, &[u8]) -> core::result::Result<u32, Error>
+pub struct WasmCodec<'r>
+pub fn WasmCodec<'r>::decode(&self, &[u8]) -> core::result::Result<(alloc::vec::Vec<u8>, u32, u32, u32), Error>
+pub fn WasmCodec<'r>::new(ModuleHandle<'r>) -> Self
+pub fn WasmCodec<'r>::probe(&self, &[u8]) -> core::result::Result<zenwasm_types::ImageInfo, Error>
+pub struct WasmRuntime
+pub fn WasmRuntime::load(impl core::convert::AsRef<std::path::Path>) -> core::result::Result<Self, Error>
+pub fn WasmRuntime::load_module(&self, &[u8]) -> core::result::Result<ModuleHandle<'_>, Error>
+
+## trait impls (2 types)
+
+Error: Debug, Display, Error, From<libloading::error::Error>
+ModuleHandle<'_>: Drop
+
+## auto traits
+
+4 types implement all of: Freeze, RefUnwindSafe, Send, Sync, Unpin, UnwindSafe

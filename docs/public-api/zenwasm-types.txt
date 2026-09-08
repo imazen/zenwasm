@@ -1,0 +1,73 @@
+# zenwasm-types public API — supported surface (default features)
+# (regenerated on every `cargo test` by zenutils-apidoc; ZEN_API_DOC=check verifies, =off skips).
+# Encodings: crate-name prefix stripped; auto traits collapse to a
+# count + exceptions; trait impls collapse to one roster line per
+# type (method signatures live at the trait definition); blanket
+# impls omitted; re-export duplicates annotated `[also: path]`.
+# DO NOT EDIT BY HAND — commit regenerated changes with the code.
+#
+# files: zenwasm-types.txt 41 lines (supported surface) | zenwasm-types.features.txt 0 added (features: none) | zenwasm-types.internal.txt 6 lines (6 hidden + 0 excluded-feature)
+# arch-unique surface: (none — portable on every target)
+
+## summary
+#
+#   pub modules                                 1
+#   pub types (struct/enum/trait/alias)         5
+#   pub consts/statics                          8
+#   struct fields                              13
+#   enum variants                               8
+#   trait roster entries (type × trait)        17
+#   auto-trait-complete types                   5
+#
+# per-module pub lines:
+#   (root)                           35
+
+## items (35 lines)
+
+pub mod zenwasm_types
+#[repr(i32)] pub enum ErrorCode
+pub ErrorCode::AbiMismatch = -7
+pub ErrorCode::AllocFailed = -6
+pub ErrorCode::CallFailed = -5
+pub ErrorCode::FunctionNotFound = -4
+pub ErrorCode::InvalidHandle = -2
+pub ErrorCode::InvalidModule = -1
+pub ErrorCode::MemoryAccessError = -3
+pub ErrorCode::Ok = 0
+#[repr(C)] pub struct DecodeOutput
+pub DecodeOutput::channels: u32
+pub DecodeOutput::height: u32
+pub DecodeOutput::pixels: WasmBuffer
+pub DecodeOutput::width: u32
+#[repr(C)] pub struct EncodeOutput
+pub EncodeOutput::data: WasmBuffer
+#[repr(C)] pub struct ImageInfo
+pub ImageInfo::channels: u32
+pub ImageInfo::color_space: u32
+pub ImageInfo::has_alpha: u32
+pub ImageInfo::has_icc: u32
+pub ImageInfo::height: u32
+pub ImageInfo::width: u32
+#[repr(C)] pub struct WasmBuffer
+pub WasmBuffer::len: u32
+pub WasmBuffer::offset: u32
+pub const ABI_VERSION: u32
+pub const FN_ABI_VERSION: &str
+pub const FN_ALLOC: &str
+pub const FN_CODEC_DECODE: &str
+pub const FN_CODEC_ENCODE: &str
+pub const FN_CODEC_PROBE: &str
+pub const FN_DEALLOC: &str
+pub const FN_FILTER_PROCESS: &str
+
+## trait impls (5 types)
+
+DecodeOutput: Clone, Copy, Debug
+EncodeOutput: Clone, Copy, Debug
+ErrorCode: Clone, Copy, Debug, Eq, PartialEq
+ImageInfo: Clone, Copy, Debug
+WasmBuffer: Clone, Copy, Debug
+
+## auto traits
+
+5 types implement all of: Freeze, RefUnwindSafe, Send, Sync, Unpin, UnwindSafe

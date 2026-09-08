@@ -7,6 +7,8 @@ license.workspace = true
 description = "Shared #[repr(C)] types and conventions for WASM module plugins"
 readme = "../README.crates.md"
 exclude = [
+    "docs/",
+    "apidoc/",
     "CLAUDE.md",
     "CONTEXT-HANDOFF.md",
     "FEEDBACK.md",

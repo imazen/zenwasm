@@ -59,3 +59,7 @@ fuzz-*.log
 
 # Agent coordination
 .workongoing
+
+# apidoc/ snapshot-runner package: commit its lockfile, ignore its target
+!apidoc/Cargo.lock
+apidoc/target/
