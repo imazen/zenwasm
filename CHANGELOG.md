@@ -7,6 +7,8 @@ All notable changes to the zenwasm crates are documented here. The three crates
 
 ### Changed
 
+- Bump `thiserror` in `zenwasm-api` from `2.0.20` to `2.0.21` and refresh `Cargo.lock` (25 packages updated).
+- Remove `macos-26-intel` runner from `.github/workflows/ci.yml`.
 - `wasmtime` requirement written out as `43.0.2` instead of the truncated `43`,
   and `thiserror` as `2.0.20` instead of `2`. Lockfile refreshed (21 packages);
   no zen-family crate moved.
