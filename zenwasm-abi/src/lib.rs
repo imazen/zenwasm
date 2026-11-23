@@ -215,35 +215,59 @@ pub unsafe extern "C" fn zenwasm_call(
             None => return ErrorCode::FunctionNotFound as i32,
         };
 
-        // Convert i64 args to wasmtime Val based on function signature
+        // Convert i64 args to wasmtime Val based on function signature,
+        // avoiding heap Vec allocations for the common <=8 arg/result path.
         let ty = func.ty(&m.store);
-        let wasm_args: Vec<Val> = ty
-            .params()
-            .zip(arg_slice.iter().chain(std::iter::repeat(&0i64)))
-            .map(|(param_ty, &val)| match param_ty {
-                ValType::I32 => Val::I32(val as i32),
-                ValType::I64 => Val::I64(val),
-                ValType::F32 => Val::F32(val as u32),
-                ValType::F64 => Val::F64(val as u64),
-                _ => Val::I32(val as i32),
-            })
-            .collect();
+        let n_params = ty.params().len();
+        let n_res = ty.results().len();
 
-        let mut wasm_results: Vec<Val> = ty
-            .results()
-            .map(|rt| match rt {
-                ValType::I32 => Val::I32(0),
-                ValType::I64 => Val::I64(0),
-                ValType::F32 => Val::F32(0),
-                ValType::F64 => Val::F64(0),
-                _ => Val::I32(0),
-            })
-            .collect();
+        let to_wasm_val = |param_ty: ValType, val: i64| match param_ty {
+            ValType::I32 => Val::I32(val as i32),
+            ValType::I64 => Val::I64(val),
+            ValType::F32 => Val::F32(val as u32),
+            ValType::F64 => Val::F64(val as u64),
+            _ => Val::I32(val as i32),
+        };
+        let to_zero_val = |rt: ValType| match rt {
+            ValType::I32 => Val::I32(0),
+            ValType::I64 => Val::I64(0),
+            ValType::F32 => Val::F32(0),
+            ValType::F64 => Val::F64(0),
+            _ => Val::I32(0),
+        };
 
-        if func
-            .call(&mut m.store, &wasm_args, &mut wasm_results)
-            .is_err()
-        {
+        let mut args_stack = [Val::I32(0); 8];
+        let args_heap;
+        let wasm_args: &[Val] = if n_params <= 8 {
+            for (slot, (param_ty, &val)) in args_stack[..n_params].iter_mut().zip(
+                ty.params()
+                    .zip(arg_slice.iter().chain(std::iter::repeat(&0i64))),
+            ) {
+                *slot = to_wasm_val(param_ty, val);
+            }
+            &args_stack[..n_params]
+        } else {
+            args_heap = ty
+                .params()
+                .zip(arg_slice.iter().chain(std::iter::repeat(&0i64)))
+                .map(|(param_ty, &val)| to_wasm_val(param_ty, val))
+                .collect::<Vec<_>>();
+            &args_heap
+        };
+
+        let mut res_stack = [Val::I32(0); 8];
+        let mut res_heap;
+        let wasm_results: &mut [Val] = if n_res <= 8 {
+            for (slot, rt) in res_stack[..n_res].iter_mut().zip(ty.results()) {
+                *slot = to_zero_val(rt);
+            }
+            &mut res_stack[..n_res]
+        } else {
+            res_heap = ty.results().map(to_zero_val).collect::<Vec<_>>();
+            &mut res_heap
+        };
+
+        if func.call(&mut m.store, wasm_args, wasm_results).is_err() {
             return ErrorCode::CallFailed as i32;
         }
 

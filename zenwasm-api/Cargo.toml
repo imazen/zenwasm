@@ -27,3 +27,10 @@ exclude = [
 zenwasm-types = { path = "../zenwasm-types" , version = "0.1.0" }
 libloading = "0.9"
 thiserror = "2.0.21"
+
+[dev-dependencies]
+zenbench = "0.1.11"
+
+[[bench]]
+name = "call_overhead"
+harness = false

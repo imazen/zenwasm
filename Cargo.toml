@@ -6,3 +6,8 @@ resolver = "3"
 edition = "2024"
 rust-version = "1.91"
 license = "AGPL-3.0-only OR LicenseRef-Imazen-Commercial"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

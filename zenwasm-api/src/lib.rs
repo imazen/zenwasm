@@ -198,6 +198,26 @@ impl<'r> ModuleHandle<'r> {
         Ok(results)
     }
 
+    #[allow(unsafe_code)]
+    fn call_func_1(&self, name: &str, args: &[i64]) -> Result<i64, Error> {
+        let mut res = 0i64;
+        let rc = unsafe {
+            (self.runtime.fn_call)(
+                self.handle,
+                name.as_ptr(),
+                name.len(),
+                args.as_ptr(),
+                args.len() as u32,
+                &mut res,
+                1,
+            )
+        };
+        if rc != 0 {
+            return Err(Error::CallFailed(rc));
+        }
+        Ok(res)
+    }
+
     /// Free a WASM-side allocation.
     #[allow(unsafe_code)]
     pub fn dealloc(&self, offset: u32, size: u32) -> Result<(), Error> {
@@ -232,13 +252,10 @@ impl<'r> WasmCodec<'r> {
         let info_size = std::mem::size_of::<ImageInfo>() as u32;
         let info_offset = self.module.alloc(info_size)?;
 
-        let results = self.module.call_func(
+        let rc = self.module.call_func_1(
             zenwasm_types::FN_CODEC_PROBE,
             &[data_offset as i64, data.len() as i64, info_offset as i64],
-            1,
-        )?;
-
-        let rc = results.first().copied().unwrap_or(-1) as i32;
+        )? as i32;
         if rc != 0 {
             return Err(Error::CallFailed(rc));
         }
@@ -261,13 +278,10 @@ impl<'r> WasmCodec<'r> {
         let out_desc_size = std::mem::size_of::<DecodeOutput>() as u32;
         let out_offset = self.module.alloc(out_desc_size)?;
 
-        let results = self.module.call_func(
+        let rc = self.module.call_func_1(
             zenwasm_types::FN_CODEC_DECODE,
             &[data_offset as i64, data.len() as i64, out_offset as i64],
-            1,
-        )?;
-
-        let rc = results.first().copied().unwrap_or(-1) as i32;
+        )? as i32;
         if rc != 0 {
             return Err(Error::CallFailed(rc));
         }
