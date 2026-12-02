@@ -27,7 +27,7 @@ All notable changes to the zenwasm crates are documented here. The three crates
 
 ### Changed
 - MSRV raised to 1.91 for wasmtime 43 (4b4a2ae).
-- wasmtime bumped to 43.0.2 (99ea641).
+- wasmtime bumped to 43.0.2 (211ec8c).
 
 ## [0.1.0] - 2026-03-02
 
