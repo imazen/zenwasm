@@ -2,7 +2,7 @@
 name = "zenwasm-abi"
 version = "0.1.0"
 edition.workspace = true
-rust-version.workspace = true
+rust-version = "1.95"
 license.workspace = true
 description = "cdylib plugin wrapping wasmtime behind a C ABI for WASM module hosting"
 readme = "../README.crates.md"
@@ -28,4 +28,4 @@ crate-type = ["cdylib"]
 
 [dependencies]
 zenwasm-types = { path = "../zenwasm-types" , version = "0.1.0" }
-wasmtime = { version = "43.0.2", default-features = false, features = ["cranelift", "runtime"] }
+wasmtime = { version = "48.0.10", default-features = false, features = ["cranelift", "runtime"] }
