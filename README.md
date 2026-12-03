@@ -2,7 +2,7 @@
 
 <!-- crates.io:skip-start -->
 [![CI](https://img.shields.io/github/actions/workflow/status/imazen/zenwasm/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/imazen/zenwasm/actions/workflows/ci.yml)
-[![MSRV](https://img.shields.io/badge/MSRV-1.91-52525b?style=flat-square)](https://github.com/imazen/zenwasm/blob/main/Cargo.toml)
+[![Plugin MSRV](https://img.shields.io/badge/plugin%20MSRV-1.95-52525b?style=flat-square)](https://github.com/imazen/zenwasm/blob/main/zenwasm-abi/Cargo.toml)
 <!-- crates.io:skip-end -->
 
 <a href="#license--support">
@@ -78,7 +78,7 @@ Read:    0 copies   (host reads in place via memory_base + offset)
 | [`zenwasm-abi`](https://crates.io/crates/zenwasm-abi) | `cdylib` | **The plugin.** Wraps wasmtime behind a C ABI; build and ship the `.so` / `.dll` / `.dylib`. |
 | [`zenwasm-types`](https://crates.io/crates/zenwasm-types) | lib (`no_std`) | Shared `#[repr(C)]` types + WASM export-name conventions. `#![forbid(unsafe_code)]`. |
 
-All three are versioned together (currently `0.1.0`) and built on wasmtime 43.
+All three are versioned together (currently `0.1.0`). The plugin uses Wasmtime 48.
 
 ## WASM module convention
 
@@ -102,7 +102,7 @@ clang --target=wasm32-wasi -O3 -msimd128 -o codec.wasm codec.c
 cargo build --release
 ```
 
-produces `target/release/libzenwasm_abi.so` (the plugin to ship) and makes `zenwasm-api` available to downstream crates. MSRV is 1.91 (required by wasmtime 43).
+produces `target/release/libzenwasm_abi.so` (the plugin to ship) and makes `zenwasm-api` available to downstream crates. Building the plugin requires Rust 1.95. The host loader and shared types require Rust 1.91.
 
 ## Binary sizes
 
