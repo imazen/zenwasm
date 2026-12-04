@@ -29,7 +29,7 @@ libloading = "0.9"
 thiserror = "2.0.21"
 
 [dev-dependencies]
-zenbench = "0.1.11"
+zenbench = "0.1.12"
 
 [[bench]]
 name = "call_overhead"
